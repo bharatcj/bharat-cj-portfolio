@@ -13,28 +13,28 @@ export const metrics: Metric[] = [
     detail: "Full-stack, AI and Linux infrastructure since 2018",
   },
   {
+    value: 20,
+    suffix: "+",
+    label: "Production systems",
+    detail: "Web, mobile, AI and infrastructure, shipped and running",
+  },
+  {
     value: 10,
     suffix: "+",
-    label: "Platform repositories",
-    detail: "Web, mobile, admin, partner and infrastructure",
-  },
-  {
-    value: 87,
-    suffix: "%",
-    label: "Of core backend authored",
-    detail: "~75 controllers owned end to end",
-  },
-  {
-    value: 4,
-    suffix: "",
-    label: "Payment gateways unified",
-    detail: "Razorpay · Paytm · Stripe · Easebuzz",
+    label: "AI surfaces shipped",
+    detail: "Counsellors, document AI, call intelligence and chat",
   },
   {
     value: 24,
     suffix: "M+",
     label: "Records at scale",
     detail: "Bulk CRM operations engineered at Nablasol",
+  },
+  {
+    value: 6600,
+    suffix: "+",
+    label: "Pages from live data",
+    detail: "Programmatic SEO built on first-party datasets",
   },
   {
     value: 95,

@@ -63,9 +63,9 @@ export default function OgImage() {
         >
           <span style={{ color: "#6ee7b7" }}>8+ years of engineering</span>
           <span>·</span>
-          <span style={{ color: "#34d399" }}>87% of core backend</span>
+          <span style={{ color: "#34d399" }}>20+ production systems</span>
           <span>·</span>
-          <span style={{ color: "#2dd4bf" }}>5 AI surfaces</span>
+          <span style={{ color: "#2dd4bf" }}>10+ AI surfaces</span>
         </div>
       </div>
     ),

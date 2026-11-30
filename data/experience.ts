@@ -10,12 +10,21 @@ export type Experience = {
 
 export const experience: Experience[] = [
   {
+    company: "NEET.info",
+    role: "Co-Founder & Engineer",
+    period: "Aug 2026 - Present",
+    location: "India · Remote",
+    type: "Full-time",
+    accent: "emerald",
+    current: true,
+  },
+  {
     company: "PartyWitty",
     role: "Team Lead",
     period: "Mar 2026 - Jun 2026",
     location: "India",
     type: "Full-time",
-    accent: "emerald",
+    accent: "teal",
   },
   {
     company: "Nablasol",
@@ -23,7 +32,7 @@ export const experience: Experience[] = [
     period: "Feb 2022 - Feb 2026",
     location: "New Delhi, India",
     type: "Full-time",
-    accent: "teal",
+    accent: "green",
   },
   {
     company: "Quantum Leap",
@@ -31,6 +40,6 @@ export const experience: Experience[] = [
     period: "Jun 2018 - Feb 2022",
     location: "Bengaluru, India",
     type: "Full-time",
-    accent: "green",
+    accent: "emerald",
   },
 ];

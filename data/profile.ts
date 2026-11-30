@@ -11,5 +11,5 @@ export const profile = {
   tagline:
     "I lead engineering teams and ship entire platforms: payments, AI pipelines, secure infrastructure, and products that span web, mobile, and admin surfaces.",
   intro:
-    "8+ years across Python, PHP, React, Node and Flutter. Most recently led engineering for a multi-surface booking platform, delivering across four product surfaces and the Linux infrastructure underneath them. Currently building NEET.info, a live AI platform for exam prep and counseling.",
+    "8+ years across Python, PHP, React, Node and Flutter. Today I'm the co-founder and only engineer of NEET.info, an AI counselling platform for India's medical entrance exams, and I ship hiring, booking and client platforms alongside it. Before that I led engineering for a four-surface booking platform and the Linux infrastructure underneath it.",
 } as const;

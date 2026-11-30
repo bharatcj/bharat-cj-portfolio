@@ -49,6 +49,11 @@ export default function ProjectsGrid() {
 
               <article className="relative flex h-full flex-col p-7 [transform-style:preserve-3d]">
                 <div className="z-lift-1 flex flex-wrap items-center gap-2">
+                  {p.cofounded && (
+                    <span className="rounded-full border border-emerald-400/30 bg-emerald-500/10 px-2 py-0.5 text-[10px] font-semibold tracking-wider text-emerald-300 uppercase">
+                      Co-founded
+                    </span>
+                  )}
                   {p.personal && (
                     <span className="rounded-full border border-emerald-400/30 bg-emerald-500/10 px-2 py-0.5 text-[10px] font-semibold tracking-wider text-emerald-300 uppercase">
                       Personal Project

@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://bharatcj.tech"),
   title: "Bharat CJ | Team Lead · Full-Stack & AI Engineering",
   description:
-    "Team Lead, Full-Stack & AI Engineering. 8+ years across Python, PHP, React, Node, Flutter and AI: payments, LLM pipelines, secure infrastructure, and multi-surface product delivery.",
+    "Team Lead, Full-Stack & AI Engineering, and co-founder of NEET.info. 8+ years across Python, PHP, React, Node, Flutter and AI: payments, grounded LLM products, programmatic SEO, secure infrastructure, and multi-surface product delivery.",
   keywords: [
     "Bharat CJ",
     "Bharat Chejay",
@@ -31,7 +31,11 @@ export const metadata: Metadata = {
     "Fastify",
     "PostgreSQL",
     "Technical SEO",
+    "Programmatic SEO",
+    "Claude API",
+    "React Native",
     "NEET.info",
+    "SlotItUp",
   ],
   alternates: {
     canonical: "/",

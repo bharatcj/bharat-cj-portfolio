@@ -86,16 +86,18 @@ export function StaggerItem({
 
 export function CountUp({
   value,
+  from,
   suffix = "",
   className,
 }: {
   value: number;
+  from?: number;
   suffix?: string;
   className?: string;
 }) {
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true, margin: "-40px" });
-  const motionValue = useMotionValue(0);
+  const motionValue = useMotionValue(from ?? 0);
   const spring = useSpring(motionValue, { duration: 1800, bounce: 0 });
 
   useEffect(() => {
@@ -114,7 +116,7 @@ export function CountUp({
 
   return (
     <span ref={ref} className={className}>
-      {value.toLocaleString("en-IN")}
+      {(from ?? value).toLocaleString("en-IN")}
       {suffix}
     </span>
   );

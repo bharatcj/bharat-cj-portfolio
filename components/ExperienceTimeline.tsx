@@ -108,7 +108,7 @@ export default function ExperienceTimeline() {
     >
       <SectionHeading
         eyebrow="Experience"
-        title="Eight years, three chapters"
+        title="Eight years, four chapters"
         description="Where and when. The work itself lives below."
       />
 

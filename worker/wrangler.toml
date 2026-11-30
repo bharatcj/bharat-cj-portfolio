@@ -1,0 +1,19 @@
+name = "bharatcj-views"
+main = "index.js"
+compatibility_date = "2025-11-01"
+workers_dev = false
+
+[secrets]
+required = ["VISIT_SALT"]
+
+[observability]
+enabled = true
+
+[[routes]]
+pattern = "views.bharatcj.tech"
+custom_domain = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "bharatcj-views"
+database_id = "ff2663d3-a408-459d-8e3d-38504fd698e8"

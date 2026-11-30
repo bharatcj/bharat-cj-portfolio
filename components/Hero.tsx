@@ -13,6 +13,7 @@ import { profile } from "@/data/profile";
 import { GlowOrb, Magnetic, WordReveal } from "./motion";
 import ParticleField from "./ParticleField";
 import HeroObject from "./HeroObject";
+import VisitorCount from "./VisitorCount";
 
 export default function Hero() {
   const reduce = useReducedMotion();
@@ -92,14 +93,17 @@ export default function Hero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, ease: [0.21, 0.47, 0.32, 0.98] }}
         >
-          <div className="glass badge-shimmer mb-8 inline-flex items-center gap-2 rounded-full px-4 py-2">
-            <span className="relative flex h-2.5 w-2.5">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60" />
-              <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-400" />
-            </span>
-            <span className="text-sm text-zinc-300">
-              Team Lead · {profile.location}
-            </span>
+          <div className="mb-8 flex flex-wrap items-center gap-3">
+            <div className="glass badge-shimmer inline-flex items-center gap-2 rounded-full px-4 py-2">
+              <span className="relative flex h-2.5 w-2.5">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60" />
+                <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-400" />
+              </span>
+              <span className="text-sm text-zinc-300">
+                Team Lead · {profile.location}
+              </span>
+            </div>
+            <VisitorCount />
           </div>
         </motion.div>
 
