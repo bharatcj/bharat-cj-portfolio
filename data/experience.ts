@@ -37,7 +37,7 @@ export const experience: Experience[] = [
   {
     company: "Quantum Leap",
     role: "Full Stack Developer",
-    period: "Jun 2018 - Feb 2022",
+    period: "Jun 2018 - Dec 2021",
     location: "Bengaluru, India",
     type: "Full-time",
     accent: "emerald",
