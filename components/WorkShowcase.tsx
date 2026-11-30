@@ -57,7 +57,7 @@ export default function WorkShowcase() {
 
       <div className="relative mx-auto max-w-6xl px-6">
         <SectionHeading
-          eyebrow="Work that shipped"
+          eyebrow="Case Study"
           title={workIntro.title}
           description={workIntro.description}
         />

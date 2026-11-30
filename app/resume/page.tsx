@@ -6,6 +6,7 @@ export const metadata: Metadata = {
   title: "Resume | Bharat CJ",
   description:
     "Resume of Bharat Chejay J. Team Lead, Full-Stack & AI Engineering.",
+  alternates: { canonical: "/resume" },
 };
 
 export default function ResumePage() {

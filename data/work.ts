@@ -77,7 +77,7 @@ export const workPillars: WorkPillar[] = [
     stats: [
       { value: 46, suffix: "/46", label: "hardening items closed" },
       { value: 0, label: "downtime incidents" },
-      { value: 61, label: "security checks on every deploy" },
+      { value: 61, label: "security checks on every NEET.info deploy" },
     ],
     tech: ["Linux", "Apache", "Cloudflare R2", "AES-256-GCM", "Pritunl VPN", "Certbot"],
     accent: "emerald",

@@ -40,7 +40,7 @@ export const projects: Project[] = [
     playStore: "https://play.google.com/store/apps/details?id=com.slotitup.app",
   },
   {
-    name: "Hirrx",
+    name: "Hirrx (pre-launch)",
     tagline: "Faculty hiring for India's medical colleges, with the rules built in",
     description:
       "A hiring platform and CRM that connects doctors with NMC-recognised medical colleges, which I took from my own prototype and a 94-feature spec to production: a public jobs site, a doctor portal, a college portal and an internal team console behind one login, with nine roles and data scoped to each college and department. A rules engine checks every doctor against NMC faculty eligibility (qualification, years in grade, publications, mandatory courses) for each of 186 structured job descriptions. Private documents are stamped on every page before a college can open them, sessions carry versioned JWTs with idle limits and sign-out everywhere, and programmatic landing pages ship with JobPosting markup and canonical paths. 62 pages and 27 tables in all.",

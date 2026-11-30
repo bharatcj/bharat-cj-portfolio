@@ -32,7 +32,7 @@ export default function ProjectsGrid() {
       <SectionHeading
         eyebrow="Selected Work"
         title="Things I've shipped"
-        description="Production systems with real users and real stakes, not weekend demos."
+        description="Production systems with real stakes, not weekend demos."
       />
 
       <Stagger className="project-stage mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">

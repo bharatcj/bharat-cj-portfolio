@@ -2,7 +2,6 @@ export const profile = {
   name: "Bharat CJ",
   fullName: "Bharat Chejay J",
   role: "Team Lead · Full-Stack & AI Engineering",
-  company: "PartyWitty",
   location: "India · Open to Remote",
   email: "bharatchijay@gmail.com",
   linkedin: "https://www.linkedin.com/in/bharat-cj/",
