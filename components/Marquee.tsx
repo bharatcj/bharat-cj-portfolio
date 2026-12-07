@@ -1,21 +1,46 @@
 import { marqueeTech } from "@/data/skills";
 
-export default function Marquee() {
-  const items = [...marqueeTech, ...marqueeTech];
+function Row({ items, reverse }: { items: string[]; reverse?: boolean }) {
   return (
-    <div className="marquee relative overflow-hidden border-b border-white/5 py-5">
-      <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-24 bg-gradient-to-r from-[#0a0a0f] to-transparent" />
-      <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-24 bg-gradient-to-l from-[#0a0a0f] to-transparent" />
-      <div className="marquee-track gap-10">
-        {items.map((t, i) => (
-          <span
-            key={`${t}-${i}`}
-            className="mono flex items-center gap-10 text-sm tracking-widest whitespace-nowrap text-zinc-600 uppercase"
+    <div className="marquee marquee-mask overflow-hidden">
+      <div
+        className="marquee-track"
+        style={reverse ? { animationDirection: "reverse", animationDuration: "64s" } : undefined}
+      >
+        {[0, 1].map((copy) => (
+          <ul
+            key={copy}
+            aria-hidden={copy === 1 ? true : undefined}
+            className="flex shrink-0 items-center"
           >
-            {t} <span className="text-emerald-500/60">◆</span>
-          </span>
+            {items.map((t) => (
+              <li
+                key={`${copy}-${t}`}
+                className={`mono flex items-center gap-6 px-3 text-[0.78rem] tracking-[0.18em] uppercase ${
+                  reverse ? "text-ink-faint" : "text-ink-muted"
+                }`}
+              >
+                <span className="transition-colors duration-300 hover:text-emerald-300">{t}</span>
+                <span aria-hidden="true" className="h-1 w-1 rounded-full bg-emerald-400/50" />
+              </li>
+            ))}
+          </ul>
         ))}
       </div>
     </div>
+  );
+}
+
+export default function Marquee() {
+  const half = Math.ceil(marqueeTech.length / 2);
+  const first = marqueeTech.slice(0, half);
+  const second = marqueeTech.slice(half);
+  return (
+    <section aria-label="Technologies I work with" className="relative border-y border-line py-5">
+      <div className="flex flex-col gap-4">
+        <Row items={first} />
+        <Row items={second} reverse />
+      </div>
+    </section>
   );
 }

@@ -1,22 +1,34 @@
-import type { Metadata } from "next";
-import { Inter, Space_Grotesk, JetBrains_Mono } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Bricolage_Grotesque, Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
 import "./globals.css";
 
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
-const spaceGrotesk = Space_Grotesk({
+const display = Bricolage_Grotesque({
   subsets: ["latin"],
-  variable: "--font-space-grotesk",
+  variable: "--font-bricolage",
+  display: "swap",
 });
-const jetbrainsMono = JetBrains_Mono({
+const sans = Geist({ subsets: ["latin"], variable: "--font-geist", display: "swap" });
+const mono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono", display: "swap" });
+const serif = Instrument_Serif({
   subsets: ["latin"],
-  variable: "--font-jetbrains-mono",
+  weight: "400",
+  style: ["normal", "italic"],
+  variable: "--font-instrument",
+  display: "swap",
 });
+
+const description =
+  "Team Lead, Full-Stack & AI Engineering, and co-founder of NEET.info. 8+ years across Python, PHP, React, Node and Flutter: AI counselling and news platforms, hiring and booking systems, payments, programmatic SEO and secure infrastructure.";
+
+export const viewport: Viewport = {
+  themeColor: "#050807",
+  colorScheme: "dark",
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://bharatcj.tech"),
   title: "Bharat CJ | Team Lead · Full-Stack & AI Engineering",
-  description:
-    "Team Lead, Full-Stack & AI Engineering, and co-founder of NEET.info. 8+ years across Python, PHP, React, Node, Flutter and AI: payments, grounded LLM products, programmatic SEO, secure infrastructure, and multi-surface product delivery.",
+  description,
   keywords: [
     "Bharat CJ",
     "Bharat Chejay",
@@ -26,15 +38,16 @@ export const metadata: Metadata = {
     "Python",
     "PHP",
     "React",
-    "Flutter",
     "Next.js",
+    "Flutter",
     "Fastify",
     "PostgreSQL",
-    "Technical SEO",
-    "Programmatic SEO",
     "Claude API",
     "React Native",
+    "Technical SEO",
+    "Programmatic SEO",
     "NEET.info",
+    "NEET.today",
     "SlotItUp",
   ],
   alternates: {
@@ -43,12 +56,15 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Bharat CJ | Team Lead · Full-Stack & AI Engineering",
     description:
-      "8+ years building platforms: payments, AI pipelines, secure infrastructure, and teams that ship.",
+      "8+ years building platforms: AI products, payments, data pipelines, secure infrastructure, and teams that ship.",
     type: "website",
+    url: "https://bharatcj.tech",
   },
   twitter: {
     card: "summary_large_image",
     title: "Bharat CJ | Team Lead · Full-Stack & AI Engineering",
+    description:
+      "8+ years building platforms: AI products, payments, data pipelines, secure infrastructure, and teams that ship.",
   },
 };
 
@@ -60,10 +76,7 @@ const personSchema = {
   url: "https://bharatcj.tech",
   jobTitle: "Team Lead, Full-Stack & AI Engineering",
   email: "mailto:bharatchijay@gmail.com",
-  sameAs: [
-    "https://github.com/bharatcj",
-    "https://www.linkedin.com/in/bharat-cj/",
-  ],
+  sameAs: ["https://github.com/bharatcj", "https://www.linkedin.com/in/bharat-cj/"],
   knowsAbout: [
     "Full-Stack Development",
     "AI Engineering",
@@ -78,18 +91,17 @@ const personSchema = {
   },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{ children: React.ReactNode }>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
-      <body
-        className={`${inter.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable} antialiased`}
-      >
+    <html lang="en" className={`${display.variable} ${sans.variable} ${mono.variable} ${serif.variable}`}>
+      <body className="antialiased">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}
         />
+        <a href="#main" className="skip-link">
+          Skip to content
+        </a>
         {children}
       </body>
     </html>

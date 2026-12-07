@@ -1,134 +1,205 @@
-import { projects, type Project } from "@/data/projects";
+"use client";
+
+import { AnimatePresence, LayoutGroup, motion, useReducedMotion } from "framer-motion";
+import { useId, useMemo, useState } from "react";
+import { projectFilters, projects, type Project, type ProjectCategory } from "@/data/projects";
 import SectionHeading from "./SectionHeading";
-import { Stagger, StaggerItem, TiltCard } from "./motion";
+import { TiltCard } from "./motion";
+import { ArrowUpRightIcon, GitHubIcon, PlayStoreIcon } from "./icons";
 
-const accentGlow: Record<Project["accent"], string> = {
-  emerald: "from-emerald-500/20 to-transparent",
-  teal: "from-teal-500/20 to-transparent",
-  green: "from-green-400/20 to-transparent",
-};
+const ease = [0.21, 0.47, 0.32, 0.98] as const;
 
-const accentText: Record<Project["accent"], string> = {
-  emerald: "text-emerald-300",
-  teal: "text-teal-300",
-  green: "text-green-300",
-};
+function StatusBadge({ status }: { status: NonNullable<Project["status"]> }) {
+  const dot =
+    status === "Live"
+      ? "bg-emerald-300 pulse-dot"
+      : status === "Soft launch"
+        ? "bg-emerald-300/50 ring-1 ring-emerald-300/70"
+        : "ring-1 ring-emerald-300/70";
+  return (
+    <span className="mono inline-flex items-center gap-1.5 text-[0.66rem] tracking-[0.14em] text-emerald-200/90 uppercase">
+      <span className={`inline-block h-1.5 w-1.5 rounded-full ${dot}`} />
+      {status}
+    </span>
+  );
+}
 
-const accentBorder: Record<Project["accent"], string> = {
-  emerald: "group-hover:border-emerald-500/40",
-  teal: "group-hover:border-teal-500/40",
-  green: "group-hover:border-green-500/40",
-};
+function ProjectCard({ p, index }: { p: Project; index: number }) {
+  const [open, setOpen] = useState(false);
+  const descId = useId();
+  const isGitHub = p.link?.includes("github.com");
 
-const accentBtn: Record<Project["accent"], string> = {
-  emerald: "bg-emerald-500/15 text-emerald-300 hover:bg-emerald-500 hover:text-white",
-  teal: "bg-teal-500/15 text-teal-300 hover:bg-teal-500 hover:text-white",
-  green: "bg-green-500/15 text-green-300 hover:bg-green-500 hover:text-white",
-};
+  return (
+    <TiltCard max={3} className="h-full">
+      <article className="panel spot group flex h-full flex-col p-6 sm:p-7">
+        <div className="flex items-center justify-between gap-3">
+          <span className="mono text-[0.7rem] tracking-[0.14em] text-ink-faint uppercase">
+            {String(index + 1).padStart(2, "0")} · {p.surface}
+          </span>
+          {p.status && <StatusBadge status={p.status} />}
+        </div>
+
+        <h3 className="mt-5 font-display text-[1.55rem] leading-tight font-semibold text-ink transition-colors duration-300 group-hover:text-emerald-100">
+          {p.name}
+        </h3>
+        <p className="mt-2 text-[0.95rem] leading-snug text-ink-soft">{p.tagline}</p>
+
+        {p.badge && (
+          <span className="mt-4 w-fit rounded-full border border-emerald-300/25 bg-emerald-400/[0.07] px-2.5 py-1 text-[0.7rem] font-medium text-emerald-200">
+            {p.badge}
+          </span>
+        )}
+
+        <div className="relative mt-4">
+          <p
+            id={descId}
+            className={`text-[0.88rem] leading-relaxed text-ink-muted ${open ? "" : "line-clamp-4"}`}
+          >
+            {p.description}
+          </p>
+          <button
+            type="button"
+            aria-expanded={open}
+            aria-controls={descId}
+            onClick={() => setOpen((v) => !v)}
+            className="mono mt-2 text-[0.72rem] tracking-wide text-emerald-300/90 transition-colors hover:text-emerald-200"
+          >
+            {open ? "Show less" : "Read more"}
+            <span className="sr-only"> about {p.name}</span>
+          </button>
+        </div>
+
+        <ul className="mt-5 flex flex-wrap gap-1.5">
+          {p.tech.map((t) => (
+            <li key={t}>
+              <span className="chip">{t}</span>
+            </li>
+          ))}
+        </ul>
+
+        {(p.link || p.playStore) && (
+          <div className="mt-auto flex flex-wrap items-center gap-x-5 gap-y-2 pt-6">
+            {p.link && (
+              <a
+                href={p.link}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group/link inline-flex items-center gap-1.5 text-sm font-medium text-emerald-300 transition-colors hover:text-emerald-200"
+              >
+                {isGitHub && <GitHubIcon className="h-4 w-4" />}
+                {p.linkLabel ?? "Visit"}
+                <ArrowUpRightIcon className="h-3.5 w-3.5 transition-transform duration-300 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5" />
+                <span className="sr-only">: {p.name} (opens in a new tab)</span>
+              </a>
+            )}
+            {p.playStore && (
+              <a
+                href={p.playStore}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-sm font-medium text-ink-soft transition-colors hover:text-ink"
+              >
+                <PlayStoreIcon className="h-4 w-4" />
+                Google Play
+                <span className="sr-only">: {p.name} (opens in a new tab)</span>
+              </a>
+            )}
+          </div>
+        )}
+      </article>
+    </TiltCard>
+  );
+}
 
 export default function ProjectsGrid() {
+  const reduce = useReducedMotion();
+  const [filter, setFilter] = useState<"All" | ProjectCategory>("All");
+
+  const counts = useMemo(() => {
+    const map = new Map<string, number>();
+    for (const f of projectFilters) {
+      map.set(f, f === "All" ? projects.length : projects.filter((p) => p.categories.includes(f)).length);
+    }
+    return map;
+  }, []);
+
+  const visible = useMemo(
+    () => (filter === "All" ? projects : projects.filter((p) => p.categories.includes(filter))),
+    [filter]
+  );
+
   return (
-    <section id="projects" className="mx-auto max-w-6xl px-6 py-28">
-      <SectionHeading
-        eyebrow="Selected Work"
-        title="Things I've shipped"
-        description="Production systems with real stakes, not weekend demos."
-      />
+    <section id="work" aria-labelledby="work-title" className="relative px-5 py-28 sm:px-8 sm:py-36">
+      <div className="relative mx-auto max-w-7xl">
+        <SectionHeading
+          id="work-title"
+          index="03"
+          eyebrow="Selected Work"
+          title="Production systems,"
+          accent="not weekend demos."
+          description="Platforms, AI products, mobile apps and infrastructure with real stakes. Filter by what they are, and open any card for the full story."
+        />
 
-      <Stagger className="project-stage mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {projects.map((p) => (
-          <StaggerItem key={p.name} className="project-cell">
-            <TiltCard max={4} glare depth className="group relative h-full rounded-2xl">
-              <div
-                className={`glass border-glow absolute inset-0 overflow-hidden rounded-2xl border border-white/5 transition-colors ${accentBorder[p.accent]}`}
+        <div role="group" aria-label="Filter projects" className="no-scrollbar -mx-5 mb-10 flex gap-2 overflow-x-auto px-5 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0">
+          {projectFilters.map((f) => {
+            const selected = f === filter;
+            return (
+              <button
+                key={f}
+                type="button"
+                aria-pressed={selected}
+                onClick={() => setFilter(f)}
+                className={`relative inline-flex shrink-0 items-center gap-2 rounded-full px-4 py-2 text-[0.84rem] font-medium transition-colors duration-300 ${
+                  selected ? "text-emerald-100" : "text-ink-muted hover:text-ink"
+                }`}
               >
-                <div
-                  className={`pointer-events-none absolute inset-x-0 top-0 h-28 bg-gradient-to-b opacity-60 ${accentGlow[p.accent]}`}
-                />
-              </div>
-
-              <article className="relative flex h-full flex-col p-7 [transform-style:preserve-3d]">
-                <div className="z-lift-1 flex flex-wrap items-center gap-2">
-                  {p.cofounded && (
-                    <span className="rounded-full border border-emerald-400/30 bg-emerald-500/10 px-2 py-0.5 text-[10px] font-semibold tracking-wider text-emerald-300 uppercase">
-                      Co-founded
-                    </span>
-                  )}
-                  {p.personal && (
-                    <span className="rounded-full border border-emerald-400/30 bg-emerald-500/10 px-2 py-0.5 text-[10px] font-semibold tracking-wider text-emerald-300 uppercase">
-                      Personal Project
-                    </span>
-                  )}
-                  {p.freelance && (
-                    <span className="rounded-full border border-teal-400/30 bg-teal-500/10 px-2 py-0.5 text-[10px] font-semibold tracking-wider text-teal-300 uppercase">
-                      Freelance
-                    </span>
-                  )}
-                  {p.surface && (
-                    <span className="mono rounded-full border border-white/5 bg-white/[0.03] px-2 py-0.5 text-[10px] text-zinc-400">
-                      {p.surface}
-                    </span>
-                  )}
-                </div>
-
-                <div className="z-lift-2 mt-3">
-                  <h3 className="heading text-lg font-bold text-white">
-                    {p.name}
-                  </h3>
-                  <p className={`mt-1 text-sm font-medium ${accentText[p.accent]}`}>
-                    {p.tagline}
-                  </p>
-                </div>
-                <p className="mt-4 flex-1 text-sm leading-relaxed text-zinc-400">
-                  {p.description}
-                </p>
-
-                <div className="z-lift-1 mt-6 flex flex-wrap gap-2">
-                  {p.tech.map((t) => (
-                    <span
-                      key={t}
-                      className="mono rounded-md border border-white/5 bg-white/[0.03] px-2 py-1 text-[11px] text-zinc-500"
-                    >
-                      {t}
-                    </span>
-                  ))}
-                </div>
-
-                {(p.link || p.playStore) && (
-                  <div className="z-lift-3 mt-6 flex flex-wrap gap-2">
-                    {p.link && (
-                      <a
-                        href={p.link}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors ${accentBtn[p.accent]}`}
-                      >
-                        {p.linkLabel ?? "Open"}
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="h-3.5 w-3.5">
-                          <path d="M7 17 17 7M9 7h8v8" strokeLinecap="round" strokeLinejoin="round" />
-                        </svg>
-                      </a>
-                    )}
-                    {p.playStore && (
-                      <a
-                        href={p.playStore}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.03] px-3.5 py-1.5 text-xs font-semibold text-zinc-300 transition-colors hover:border-white/25 hover:text-white"
-                      >
-                        <svg viewBox="0 0 24 24" fill="currentColor" className="h-3.5 w-3.5">
-                          <path d="M3.6 2.3c-.2.2-.4.5-.4.9v17.6c0 .4.2.7.4.9l9.4-9.7L3.6 2.3Zm10.6 8 2.5-2.5L5.4 1.5c-.2-.1-.4-.2-.6-.2l9.4 9Zm5.2 1.4 2.6-1.5c.7-.4.7-1.4 0-1.8l-2.6-1.5-2.9 2.9 2.9 2.9Zm-5.2 1.4-9.4 9c.2 0 .4 0 .6-.2l11.3-6.3-2.5-2.5Z" />
-                        </svg>
-                        Play Store
-                      </a>
-                    )}
-                  </div>
+                {selected ? (
+                  <motion.span
+                    layoutId="filter-pill"
+                    transition={reduce ? { duration: 0 } : { type: "spring", stiffness: 420, damping: 36 }}
+                    className="absolute inset-0 rounded-full border border-emerald-300/30 bg-emerald-400/10"
+                  />
+                ) : (
+                  <span aria-hidden="true" className="absolute inset-0 rounded-full border border-line" />
                 )}
-              </article>
-            </TiltCard>
-          </StaggerItem>
-        ))}
-      </Stagger>
+                <span className="relative">{f}</span>
+                <span className="mono relative text-[0.68rem] text-ink-faint">{counts.get(f)}</span>
+              </button>
+            );
+          })}
+        </div>
+
+        <p aria-live="polite" className="sr-only">
+          Showing {visible.length} {visible.length === 1 ? "project" : "projects"}
+        </p>
+
+        <LayoutGroup>
+          <motion.ul
+            layout={!reduce}
+            initial={{ opacity: 0, y: reduce ? 0 : 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-80px" }}
+            transition={{ duration: reduce ? 0.2 : 0.8, ease }}
+            className="grid gap-5 md:grid-cols-2 xl:grid-cols-3"
+          >
+            <AnimatePresence mode="popLayout" initial={false}>
+              {visible.map((p, i) => (
+                <motion.li
+                  key={p.name}
+                  layout={!reduce}
+                  initial={{ opacity: 0, y: reduce ? 0 : 24, scale: reduce ? 1 : 0.98 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, scale: reduce ? 1 : 0.96, transition: { duration: reduce ? 0 : 0.2 } }}
+                  transition={{ duration: reduce ? 0 : 0.5, ease }}
+                  className="h-full"
+                >
+                  <ProjectCard p={p} index={i} />
+                </motion.li>
+              ))}
+            </AnimatePresence>
+          </motion.ul>
+        </LayoutGroup>
+      </div>
     </section>
   );
 }

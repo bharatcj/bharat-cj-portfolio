@@ -16,7 +16,8 @@ export type WorkPillar = {
 };
 
 export const workIntro = {
-  title: "Work that shipped",
+  title: "Work that",
+  accent: "shipped.",
   description:
     "Pulled out of eight years of production, from enterprise CRMs to a platform I co-founded. Not a job history, but the actual engineering, organized by what it does.",
 };
@@ -73,7 +74,7 @@ export const workPillars: WorkPillar[] = [
     title: "Infrastructure, Security & Reliability",
     tagline: "Forty-six hardening items, zero downtime",
     blurb:
-      "Built the platform's missing safety layers in deliberate order. Recovery first: a solo-built MySQL backup platform with AES-256-GCM encrypted dumps streamed to Cloudflare R2, TOTP MFA, tiered retention and one-click restore. Then the perimeter: a week-long, 46-item security overhaul spanning global route middleware, centralized CORS, app-secret validation and a split-domain architecture, engineered so payment webhooks and all 16 cron jobs kept running without a single interruption. Today every NEET.info release I ship clears a 61-check security audit, rolls out with zero downtime and sits behind rate limits that keep scrapers away from the data.",
+      "Built the platform's missing safety layers in deliberate order. Recovery first: a solo-built MySQL backup platform with AES-256-GCM encrypted dumps streamed to Cloudflare R2, TOTP MFA, tiered retention and one-click restore. Then the perimeter: a week-long, 46-item security overhaul spanning global route middleware, centralized CORS, app-secret validation and a split-domain architecture, engineered so payment webhooks and all 16 cron jobs kept running without a single interruption. Today every NEET.info release I ship clears a 61-check security audit, goes live with zero downtime and a one-command rollback, and sits behind rate limits that keep scrapers away from the data. Before a Node.js 24 server upgrade I replayed 180 checks on both versions, which caught a firewall fault before the restart.",
     stats: [
       { value: 46, suffix: "/46", label: "hardening items closed" },
       { value: 0, label: "downtime incidents" },
@@ -88,7 +89,7 @@ export const workPillars: WorkPillar[] = [
     title: "Data Engineering at Scale",
     tagline: "Twenty-four million records, searchable",
     blurb:
-      "High-volume data engineering across millions of records: an Elasticsearch-based PDF search over ten-thousand-plus documents with forty-percent faster retrieval, a 1.5M-record migration with zero loss, server-timeout cuts of 47% and async helpers enabling bulk operations across 24M records, with CRM workflows automated through SugarCRM logic hooks and Apache Airflow DAGs. On NEET.info it means government data at scale: thousands of official notices read hourly with OCR in English and Hindi, every MCC result since 2018 re-read behind completeness gates, and five years of AIIMS allotments reconciled to their printed totals.",
+      "High-volume data engineering across millions of records: an Elasticsearch-based PDF search over ten-thousand-plus documents with forty-percent faster retrieval, a 1.5M-record migration with zero loss, server-timeout cuts of 47% and async helpers enabling bulk operations across 24M records, with CRM workflows automated through SugarCRM logic hooks and Apache Airflow DAGs. On NEET.info it means government data at scale: 2,800+ official notices read hourly with OCR in English and Hindi, MCC's sideways-printed allotment PDFs parsed at a 99 percent read rate, 109 state years of PG data across 27 states and union territories, and nine sessions of AIIMS allotments reconciled to their printed totals.",
     stats: [
       { value: 24, suffix: "M", label: "records processed" },
       { value: 27, suffix: "K+", label: "AIIMS allotments reconciled" },
@@ -103,7 +104,7 @@ export const workPillars: WorkPillar[] = [
     title: "Leadership & Engineering Process",
     tagline: "A lead who builds the systems his team runs on",
     blurb:
-      "Made process itself an engineering artifact: a Trello-integrated workflow engine built into the admin backend, then ran the team and myself through it, 211 daily status updates across 173 cards in sixteen weeks. Kept an 87% commit share on the backend while reviewing and merging teammate changes, rolled out a company-wide Django HRMS as sole author, and assembled an AI-powered hiring pipeline in a single day. Since then I have run delivery for non-technical owners end to end: written specs, designer handoff contracts, verification gates before every release and plain-language progress reports.",
+      "Made process itself an engineering artifact: a Trello-integrated workflow engine built into the admin backend, then ran the team and myself through it, 211 daily status updates across 173 cards in sixteen weeks. Kept an 87% commit share on the backend while reviewing and merging teammate changes, rolled out a company-wide Django HRMS as sole author, and assembled an AI-powered hiring pipeline in a single day. Since then I have run delivery for non-technical owners end to end: written specs, designer handoff contracts, verification gates before every release and plain-language progress reports. On NEET.info the delivery board is mirrored into the admin console, and a daily email turns every change into one plain sentence.",
     stats: [
       { value: 48, suffix: "%", label: "of all engineering commits" },
       { value: 211, label: "daily updates logged" },

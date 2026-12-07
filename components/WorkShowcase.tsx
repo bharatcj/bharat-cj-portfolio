@@ -1,148 +1,131 @@
 "use client";
 
-import { motion, useReducedMotion, type Variants } from "framer-motion";
-import { workPillars, workIntro, type WorkPillar } from "@/data/work";
+import { motion, useReducedMotion } from "framer-motion";
+import { useEffect, useState } from "react";
+import { workIntro, workPillars } from "@/data/work";
 import SectionHeading from "./SectionHeading";
-import Parallax from "./Parallax";
-import { CountUp, DepthRise, TiltCard } from "./motion";
+import { CountUp } from "./motion";
 
-const railClass: Record<WorkPillar["accent"], string> = {
-  emerald: "accent-rail-emerald",
-  teal: "accent-rail-teal",
-  green: "accent-rail-green",
-};
-
-const glowClass: Record<WorkPillar["accent"], string> = {
-  emerald: "glow-emerald",
-  teal: "glow-teal",
-  green: "glow-green",
-};
-
-const accentText: Record<WorkPillar["accent"], string> = {
-  emerald: "text-emerald-300",
-  teal: "text-teal-300",
-  green: "text-green-300",
-};
-
-const accentChipHover: Record<WorkPillar["accent"], string> = {
-  emerald: "hover:border-emerald-500/50 hover:text-emerald-200",
-  teal: "hover:border-teal-500/50 hover:text-teal-200",
-  green: "hover:border-green-500/50 hover:text-green-200",
-};
-
-const statTile: Variants = {
-  hidden: { opacity: 0, y: 18 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.55, ease: [0.21, 0.47, 0.32, 0.98] },
-  },
-};
+const ease = [0.21, 0.47, 0.32, 0.98] as const;
 
 export default function WorkShowcase() {
   const reduce = useReducedMotion();
-  const tileVariants: Variants = reduce
-    ? {
-        hidden: { opacity: 0 },
-        visible: { opacity: 1, transition: { duration: 0.4 } },
-      }
-    : statTile;
-  return (
-    <section
-      id="case-study"
-      className="relative overflow-hidden border-y border-white/5 bg-white/[0.015] py-28"
-    >
-      <Parallax speed={70} className="glow-emerald pointer-events-none absolute -top-32 left-1/4 h-[28rem] w-[28rem] rounded-full opacity-50" />
-      <Parallax speed={-55} className="glow-teal pointer-events-none absolute bottom-0 -right-24 h-[26rem] w-[26rem] rounded-full opacity-40" />
+  const [active, setActive] = useState(workPillars[0].id);
 
-      <div className="relative mx-auto max-w-6xl px-6">
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) setActive(entry.target.id.replace("pillar-", ""));
+        }
+      },
+      { rootMargin: "-45% 0px -50% 0px", threshold: 0 }
+    );
+    for (const p of workPillars) {
+      const el = document.getElementById(`pillar-${p.id}`);
+      if (el) observer.observe(el);
+    }
+    return () => observer.disconnect();
+  }, []);
+
+  const activeIndex = workPillars.findIndex((p) => p.id === active);
+
+  return (
+    <section id="case-study" aria-labelledby="case-study-title" className="relative px-5 py-28 sm:px-8 sm:py-36">
+      <div aria-hidden="true" className="section-glow pointer-events-none absolute inset-x-0 top-0 h-[40rem]" />
+      <div className="relative mx-auto max-w-7xl">
         <SectionHeading
-          eyebrow="Case Study"
+          id="case-study-title"
+          index="04"
+          eyebrow="Capabilities"
           title={workIntro.title}
+          accent={workIntro.accent}
           description={workIntro.description}
         />
 
-        <div className="mt-16 space-y-8">
-          {workPillars.map((p, i) => {
-            const reversed = i % 2 === 1;
-            return (
-              <DepthRise key={p.id} angle={-12} y={48} duration={0.9} stagger={0.08}>
-                <TiltCard max={3} glare depth className="group relative rounded-3xl">
-                  <div className="glass border-glow absolute inset-0 overflow-hidden rounded-3xl border border-white/5 transition-colors group-hover:border-emerald-500/35">
-                    <div
-                      className={`pointer-events-none absolute -right-10 -top-10 h-56 w-56 rounded-full opacity-0 transition-opacity duration-500 group-hover:opacity-100 ${glowClass[p.accent]}`}
-                    />
-                  </div>
-
-                  <div className="relative grid gap-6 p-8 md:grid-cols-[1.4fr_1fr] md:p-10 [transform-style:preserve-3d]">
-                    <div className={`relative flex flex-col ${reversed ? "md:order-2" : ""}`}>
-                      <div className="flex items-start gap-5">
-                        <span className="pillar-index z-lift-3 mono text-6xl font-bold leading-none md:text-7xl">
-                          {p.index}
-                        </span>
-                        <div className="h-full w-1 self-stretch rounded-full">
-                          <span className={`block h-full w-full rounded-full ${railClass[p.accent]}`} />
-                        </div>
-                        <div>
-                          <h3 className="heading text-xl font-bold text-white md:text-2xl">
-                            {p.title}
-                          </h3>
-                          <p className={`mt-1 text-sm font-medium ${accentText[p.accent]}`}>
-                            {p.tagline}
-                          </p>
-                        </div>
-                      </div>
-
-                      <p className="mt-6 text-sm leading-relaxed text-zinc-400">
-                        {p.blurb}
-                      </p>
-
-                      <motion.div
-                        className="z-lift-1 mt-6 flex flex-wrap gap-2"
-                        initial="hidden"
-                        whileInView="visible"
-                        viewport={{ once: true }}
-                        variants={{
-                          hidden: {},
-                          visible: { transition: { staggerChildren: 0.05 } },
-                        }}
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,0.42fr)_minmax(0,1fr)] lg:gap-14">
+          <nav aria-label="Capabilities" className="hidden lg:block">
+            <div className="sticky top-32">
+              <ol className="relative grid gap-1 border-l border-line">
+                <motion.span
+                  aria-hidden="true"
+                  className="absolute -left-px w-px bg-gradient-to-b from-emerald-300 to-teal-400 shadow-[0_0_12px_rgba(52,211,153,0.6)]"
+                  animate={{
+                    top: `${(activeIndex / workPillars.length) * 100}%`,
+                    height: `${100 / workPillars.length}%`,
+                  }}
+                  transition={reduce ? { duration: 0 } : { type: "spring", stiffness: 260, damping: 32 }}
+                />
+                {workPillars.map((p) => {
+                  const isActive = p.id === active;
+                  return (
+                    <li key={p.id}>
+                      <a
+                        href={`#pillar-${p.id}`}
+                        aria-current={isActive ? "true" : undefined}
+                        className={`group flex items-baseline gap-4 py-3 pl-6 transition-colors duration-300 ${
+                          isActive ? "text-ink" : "text-ink-faint hover:text-ink-soft"
+                        }`}
                       >
-                        {p.tech.map((t) => (
-                          <motion.span
-                            key={t}
-                            variants={{
-                              hidden: { opacity: 0, y: 10 },
-                              visible: { opacity: 1, y: 0 },
-                            }}
-                            className={`mono chip-pop rounded-md border border-white/5 bg-white/[0.03] px-2.5 py-1 text-[11px] text-zinc-400 ${accentChipHover[p.accent]}`}
-                          >
-                            {t}
-                          </motion.span>
-                        ))}
-                      </motion.div>
-                    </div>
+                        <span className={`mono text-xs ${isActive ? "text-emerald-300" : ""}`}>{p.index}</span>
+                        <span className="font-display text-[1.05rem] leading-snug font-medium">{p.title}</span>
+                      </a>
+                    </li>
+                  );
+                })}
+              </ol>
+            </div>
+          </nav>
 
-                    <div className={`z-lift-2 relative grid grid-cols-1 gap-3 self-center sm:grid-cols-3 md:grid-cols-1 ${reversed ? "md:order-1" : ""}`}>
-                      {p.stats.map((s) => (
-                        <motion.div
-                          key={s.label}
-                          variants={tileVariants}
-                          className="rounded-2xl border border-white/5 bg-white/[0.03] p-4 text-center md:text-left"
-                        >
-                          <div className="mono gradient-text text-2xl font-bold md:text-3xl">
-                            <CountUp value={s.value} suffix={s.suffix} />
-                          </div>
-                          <div className="mt-1 text-xs leading-relaxed text-zinc-500">
-                            {s.label}
-                          </div>
-                        </motion.div>
-                      ))}
-                    </div>
-                  </div>
-                </TiltCard>
-              </DepthRise>
-            );
-          })}
+          <div className="grid grid-cols-1 gap-6 sm:gap-8">
+            {workPillars.map((p) => (
+              <motion.article
+                key={p.id}
+                id={`pillar-${p.id}`}
+                initial={{ opacity: 0, y: reduce ? 0 : 40 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-80px" }}
+                transition={{ duration: reduce ? 0.2 : 0.8, ease }}
+                className="panel spot scroll-mt-28 overflow-hidden p-6 sm:p-9"
+              >
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -top-6 -right-2 font-display text-[9rem] leading-none font-bold text-transparent select-none sm:text-[11rem]"
+                  style={{ WebkitTextStroke: "1px rgba(110, 231, 183, 0.1)" }}
+                >
+                  {p.index}
+                </span>
+                <div className="relative">
+                  <p className="mono text-[0.72rem] tracking-[0.2em] text-emerald-300/80 uppercase">{p.tagline}</p>
+                  <h3 className="mt-3 max-w-xl font-display text-[1.7rem] leading-tight font-semibold text-ink sm:text-[2.1rem]">
+                    {p.title}
+                  </h3>
+                  <p className="mt-5 max-w-3xl text-[0.95rem] leading-relaxed text-ink-muted sm:text-base">{p.blurb}</p>
+
+                  <dl className="mt-8 grid grid-cols-3 gap-3 border-t border-line pt-6 sm:gap-6">
+                    {p.stats.map((s) => (
+                      <div key={s.label} className="flex flex-col">
+                        <dt className="order-2 mt-2 text-[0.72rem] leading-snug text-ink-faint sm:text-[0.8rem]">{s.label}</dt>
+                        <dd className="order-1 font-display text-[1.7rem] leading-none font-semibold sm:text-[2.4rem]">
+                          <span className="text-gradient">
+                            {reduce ? `${s.value}${s.suffix ?? ""}` : <CountUp value={s.value} suffix={s.suffix ?? ""} />}
+                          </span>
+                        </dd>
+                      </div>
+                    ))}
+                  </dl>
+
+                  <ul className="mt-7 flex flex-wrap gap-2">
+                    {p.tech.map((t) => (
+                      <li key={t}>
+                        <span className="chip">{t}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </motion.article>
+            ))}
+          </div>
         </div>
       </div>
     </section>

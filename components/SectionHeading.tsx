@@ -1,69 +1,63 @@
 "use client";
 
-import { motion, useReducedMotion, type Variants } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
+
+const ease = [0.21, 0.47, 0.32, 0.98] as const;
 
 export default function SectionHeading({
+  index,
   eyebrow,
   title,
+  accent,
   description,
+  align = "left",
+  id,
 }: {
+  index: string;
   eyebrow: string;
   title: string;
+  accent?: string;
   description?: string;
+  align?: "left" | "center";
+  id?: string;
 }) {
   const reduce = useReducedMotion();
-  const child = (hidden: object, visible: object): Variants =>
-    reduce
-      ? ({ hidden, visible: { ...visible, transition: { duration: 0 } } } as Variants)
-      : ({ hidden, visible } as Variants);
+  const center = align === "center";
+  const rise = (delay: number) => ({
+    initial: { opacity: 0, y: reduce ? 0 : 26 },
+    whileInView: { opacity: 1, y: 0 },
+    viewport: { once: true, margin: "-80px" },
+    transition: { duration: reduce ? 0.2 : 0.8, delay: reduce ? 0 : delay, ease },
+  });
 
   return (
-    <motion.div
-      className="mb-14"
-      initial="hidden"
-      whileInView="visible"
-      viewport={{ once: true, margin: "-80px" }}
-      variants={{
-        hidden: {},
-        visible: { transition: { staggerChildren: 0.14, delayChildren: 0.05 } },
-      }}
-    >
-      <motion.p
-        variants={child(
-          { opacity: 0, y: 12 },
-          { opacity: 1, y: 0, transition: { duration: 0.5, ease: [0.21, 0.47, 0.32, 0.98] } }
-        )}
-        className="mono mb-3 text-sm tracking-[0.25em] text-emerald-400 uppercase"
-      >
-        {eyebrow}
-      </motion.p>
+    <div className={`mb-14 sm:mb-16 ${center ? "mx-auto max-w-3xl text-center" : "max-w-3xl"}`}>
+      <motion.div {...rise(0)} className={`mb-5 flex items-center gap-3 ${center ? "justify-center" : ""}`}>
+        <span className="mono text-[0.72rem] text-ink-faint">{index}</span>
+        <span aria-hidden="true" className="h-px w-8 bg-gradient-to-r from-emerald-400/70 to-transparent" />
+        <span className="eyebrow">{eyebrow}</span>
+      </motion.div>
       <motion.h2
-        variants={child(
-          { clipPath: "inset(0 100% 0 0)" },
-          { clipPath: "inset(0 0% 0 0)", transition: { duration: 0.8, ease: [0.77, 0, 0.18, 1] } }
-        )}
-        className="heading text-3xl font-bold text-white sm:text-4xl md:text-5xl"
+        {...rise(0.08)}
+        id={id}
+        className="font-display text-[clamp(2.2rem,5vw,4rem)] leading-[1] font-semibold text-ink"
       >
         {title}
-      </motion.h2>
-      <motion.div
-        variants={child(
-          { scaleX: 0 },
-          { scaleX: 1, transition: { duration: 0.8, ease: [0.77, 0, 0.18, 1] } }
+        {accent && (
+          <>
+            {" "}
+            <span className="font-accent text-gradient pr-[0.05em]">{accent}</span>
+          </>
         )}
-        className="mt-3 h-px w-24 origin-left bg-gradient-to-r from-emerald-400 via-teal-400 to-transparent"
-      />
-      {description ? (
+      </motion.h2>
+      {description && (
         <motion.p
-          variants={child(
-            { opacity: 0, y: 16 },
-            { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.21, 0.47, 0.32, 0.98] } }
-          )}
-          className="mt-4 max-w-2xl text-base leading-relaxed text-zinc-400"
+          {...rise(0.16)}
+          className={`mt-6 text-base leading-relaxed text-ink-muted sm:text-[1.05rem] ${center ? "mx-auto max-w-2xl" : "max-w-2xl"}`}
         >
           {description}
         </motion.p>
-      ) : null}
-    </motion.div>
+      )}
+    </div>
   );
 }
