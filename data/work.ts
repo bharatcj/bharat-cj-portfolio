@@ -19,7 +19,7 @@ export const workIntro = {
   title: "Work that",
   accent: "shipped.",
   description:
-    "Pulled out of eight years of production, from enterprise CRMs to a platform I co-founded. Not a job history, but the actual engineering, organized by what it does.",
+    "Pulled out of eight years of production, from enterprise CRMs to a platform where I'm CTO. Not a job history, but the actual engineering, organized by what it does.",
 };
 
 export const workPillars: WorkPillar[] = [

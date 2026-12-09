@@ -26,7 +26,7 @@ export default function ExperienceTimeline() {
             eyebrow="Experience"
             title="Eight years,"
             accent="four chapters."
-            description="From enterprise portals to leading a four-surface booking platform, to co-founding NEET.info and engineering its sister platforms."
+            description="From enterprise portals to leading a four-surface booking platform, to building NEET.info as CTO and engineering its sister platforms."
           />
         </div>
 

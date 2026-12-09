@@ -11,7 +11,7 @@ export type Experience = {
 export const experience: Experience[] = [
   {
     company: "NEET.info",
-    role: "Co-Founder & Engineer",
+    role: "CTO",
     period: "Aug 2026 - Present",
     location: "India · Remote",
     summary: "AI counselling platform for NEET UG, NEET PG and INI-CET, with NEET.today in the same family.",

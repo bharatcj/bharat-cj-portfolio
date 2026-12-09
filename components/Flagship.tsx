@@ -26,7 +26,7 @@ export default function Flagship() {
           <SectionHeading
             id="flagship-title"
             index="02"
-            eyebrow="Flagship · Co-founded"
+            eyebrow="Flagship · CTO"
             title={neet.title}
             accent={neet.accent}
             description={neet.description}

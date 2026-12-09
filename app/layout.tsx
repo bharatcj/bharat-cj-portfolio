@@ -18,7 +18,7 @@ const serif = Instrument_Serif({
 });
 
 const description =
-  "Team Lead, Full-Stack & AI Engineering, and co-founder of NEET.info. 8+ years across Python, PHP, React, Node and Flutter: AI counselling and news platforms, hiring and booking systems, payments, programmatic SEO and secure infrastructure.";
+  "Team Lead, Full-Stack & AI Engineering, and CTO of NEET.info. 8+ years across Python, PHP, React, Node and Flutter: AI counselling and news platforms, hiring and booking systems, payments, programmatic SEO and secure infrastructure.";
 
 export const viewport: Viewport = {
   themeColor: "#050807",
