@@ -11,7 +11,7 @@ export const neet = {
   title: "NEET.info,",
   accent: "end to end.",
   description:
-    "An AI counselling platform for NEET UG, NEET PG and INI-CET that I lead as CTO and build alone, from the government data pipelines to the counsellor, the payments and the app.",
+    "An AI counselling platform for NEET UG, NEET PG and INI-CET that I lead as CTO and build alone, from the government data pipelines to the counsellor, the payments and the\u00a0app.",
   pipeline: [
     {
       stage: "Sources",
